@@ -1,0 +1,301 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', sans-serif;
+  background-color: #fff;
+  color: #111;
+}
+
+/* --- Header & Navigation --- */
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #000;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* --- Hero Section --- */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  background: linear-gradient(to right, #f2f2f2, #ffffff);
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  background-color: #000;
+  color: #fff;
+  padding: 12px 30px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.btn.secondary {
+  background-color: transparent;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.hero-image {
+  width: 50%;
+  /* Assuming you have a default image here */
+  background: url('images/hero-shoe.jpg') no-repeat center center; 
+  background-size: cover;
+  height: 400px;
+  border-radius: 8px;
+}
+
+/* ------------------------------------- */
+/* --- NEW FILTER & PRODUCT GRID STYLES --- */
+/* ------------------------------------- */
+
+.featured {
+  /* Removed padding/text-align since it is now handled by the .container */
+  padding: 0;
+  text-align: left;
+}
+
+/* Container wraps the sidebar and the product grid */
+.container {
+  display: flex;
+  padding: 40px; /* Spacing around the main content */
+  gap: 30px; /* Space between sidebar and products */
+}
+
+/* --- Filter Sidebar Styles --- */
+
+.filter-sidebar {
+  width: 250px;
+  background: linear-gradient(to bottom, #6dd5ed, #2193b0);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(33, 147, 176, 0.3);
+  
+  /* Make sidebar sticky on the page */
+  position: sticky; 
+  top: 20px; 
+  align-self: flex-start;
+  height: fit-content;
+}
+
+.filter-sidebar h2 {
+  text-align: center;
+  border-bottom: 2px solid white;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.filter-group {
+  margin-top: 20px;
+}
+
+.filter-group h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filter-group input[type="checkbox"], 
+.filter-group input[type="radio"] {
+  margin-right: 8px;
+  /* Basic styling for inputs */
+  transform: scale(1.1); 
+  accent-color: #000;
+}
+
+/* --- Product List Grid Styles --- */
+
+.shoe-list {
+  /* This replaces the original .products flex layout */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  flex: 1; /* Allows the grid to take up the remaining space */
+}
+
+.product-card {
+  /* Resetting original .products styles for the new grid layout */
+  width: auto;
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.product-card a {
+    text-decoration: none;
+    color: #111;
+}
+
+/* Crucial style to fix the "zoomed in" image issue */
+.shoe-card img { 
+  max-width: 100%; 
+  height: auto;
+  max-height: 150px; /* Constrain image height */
+  object-fit: contain; /* Prevents zooming/cropping */
+  margin-bottom: 10px; 
+  transition: transform 0.3s;
+}
+
+.shoe-card h3 {
+  font-size: 18px;
+  margin: 0 0 5px;
+  color: #2193b0;
+}
+
+.shoe-card p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+
+/* --- Fit Tools Section (Kept mostly original) --- */
+
+.fit-tools {
+  padding: 60px 40px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.fit-tools h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.fit-options {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.fit-card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  width: 350px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.fit-card:hover {
+  transform: translateY(-5px);
+}
+
+.fit-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.fit-card p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* --- Footer --- */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #000;
+  color: #fff;
+  margin-top: 40px;
+}
+
+/* --- Responsiveness --- */
+
+@media (max-width: 1000px) {
+    .container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .filter-sidebar {
+        width: 100%;
+        position: static; /* Remove sticky on small screens */
+        margin-bottom: 20px;
+    }
+
+    .shoe-list {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    padding: 15px 20px;
+  }
+  .nav-links ul {
+    gap: 15px;
+  }
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .hero-image {
+    width: 100%;
+    margin-top: 30px;
+    height: 300px;
+  }
+}

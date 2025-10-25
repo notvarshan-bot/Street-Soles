@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shoe Brand | Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>  
+
+  <style>
+    /* ---- FIXED CLEAN STYLE SECTION ---- */
+
+    .cart-btn {
+      font-weight: bold;
+      background: #2575fc;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+
+    .cart-btn:hover {
+      background: #1857b8;
+    }
+
+    #cart-count {
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      margin-left: 5px;
+    }
+
+    /* ✅ FIX: remove unwanted purple lines */
+    .shoe-card a {
+      display: block;                
+      text-decoration: none !important;
+      color: inherit !important;
+      border: none !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+
+    .shoe-card h3 a,
+    .shoe-card h3 {
+      color: #2193b0 !important;
+    }
+
+    .shoe-card p {
+      color: #555 !important;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* --- Header & Logo --- */
+    header.main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #000;
+      padding: 10px 20px;
+      height: 70px; /* slightly taller for logo */
+    }
+
+    header .logo img {
+      max-height: 50px;
+      width: auto;
+    }
+
+    header .nav-links ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: 20px;
+    }
+
+    header .nav-links ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    header .nav-links ul li a:hover {
+      color: #ddd;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .filter-sidebar {
+      width: 250px;
+      background: #111;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      position: sticky; 
+      top: 20px; 
+      align-self: flex-start;
+      height: fit-content;
+    }
+
+    .filter-sidebar h2 {
+      text-align: center;
+      border-bottom: 2px solid white;
+      padding-bottom: 10px;
+    }
+
+    .filter-group {
+      margin-top: 20px;
+    }
+
+    .filter-group h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-decoration: underline;
+    }
+
+    .filter-group label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .filter-group input[type="radio"],
+    .filter-group input[type="checkbox"] {
+      margin-right: 5px;
+    }
+
+    /* --- Shoe Grid: 5 shoes per row, 5 rows total --- */
+    .shoe-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      flex: 1;
+    }
+
+    .shoe-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+    }
+
+    .shoe-card h3 {
+      margin: 0 0 10px;
+      color: #2193b0;
+    }
+
+    .shoe-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    @media (max-width: 1200px) {
+      .shoe-list {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .shoe-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .filter-sidebar {
+        width: 100%;
+        position: static;
+      }
+
+      .shoe-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .shoe-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo">
+      <a href="index.html"><img src="images/shoe logo.png" alt="Brand Logo" /></a>
+    </div>
+    <nav class="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Contact</a></li>
+        <li>
+          <a href="cart.html" class="cart-btn">
+            🛒 Cart <span id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Step Into Style</h1>
+      <p>Discover the latest drops and exclusive shoes.</p>
+      <div class="hero-buttons">
+        <a href="#featured-section" class="btn">Shop Now</a>
+        <a href="#fit-tools" class="btn secondary">Find Your Fit</a>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <div class="container" id="featured-section">
+    <div class="filter-sidebar">
+      <h2>Filter Shoes</h2>
+
+      <div class="filter-group">
+        <h4>Gender</h4>
+        <label><input type="checkbox" class="gender-filter" value="men"> Men</label><br>
+        <label><input type="checkbox" class="gender-filter" value="women"> Women</label><br>
+        <label><input type="checkbox" class="gender-filter" value="unisex"> Unisex</label>
+      </div>
+      
+      <div class="filter-group">
+        <h4>Type</h4>
+        <label><input type="checkbox" class="type-filter" value="running"> Running</label><br>
+        <label><input type="checkbox" class="type-filter" value="sneaker"> Sneakers</label><br>
+        <label><input type="checkbox" class="type-filter" value="slip-ons"> Slip-Ons</label><br>
+        <label><input type="checkbox" class="type-filter" value="loafers"> Loafers</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Color</h4>
+        <label><input type="checkbox" class="color-filter" value="black"> Black</label><br>
+        <label><input type="checkbox" class="color-filter" value="grey"> Grey</label><br>
+        <label><input type="checkbox" class="color-filter" value="white"> White</label><br>
+        <label><input type="checkbox" class="color-filter" value="yellow"> Yellow</label><br>
+        <label><input type="checkbox" class="color-filter" value="orange"> Orange</label><br>
+<label><input type="checkbox" class="color-filter" value="red"> Red</label><br>
+<label><input type="checkbox" class="color-filter" value="green"> Green</label><br>
+
+        <label><input type="checkbox" class="color-filter" value="purple"> Purple</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price</h4>
+        <label><input type="radio" name="price" class="price-filter" value="50-100"> $50 - $100</label><br>
+        <label><input type="radio" name="price" class="price-filter" value="100-150"> $100 - $150</label><br>
+        <label><input type="radio" name="price" class="price-filter" value="150-200"> $150 - $200</label><br>
+        <label><input type="radio" name="price" class="price-filter" value="all" checked> All Price</label>
+      </div>
+    </div>
+
+    <div class="shoe-list" id="products"></div>
+  </div>
+
+  <section id="fit-tools" class="fit-tools">
+    <h2>Find Your Perfect Fit</h2>
+    <div class="fit-options">
+      <div class="fit-card">
+        <h3>Find Your Right Shoe</h3>
+        <p>Take our quick quiz to discover shoes that match your foot type and style.</p>
+        <a href="find-shoe.html" class="btn">Start Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Street Soles All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let count = cart.reduce((sum, item) => sum + item.quantity, 0); 
+      document.getElementById("cart-count").textContent = count;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shoe Fit & Style Advisor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+    /* Background and container */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: #121212; /* dark outer background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .advisor-container {
+      background: #1e1e1e; /* slightly lighter dark container */
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 32px rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* Logo */
+    .advisor-container img {
+      display: block;
+      margin: 0 auto 1rem auto;
+      max-width: 150px;
+      height: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1.2px;
+      color: #fff;
+    }
+
+    /* Step styles */
+    form {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    label {
+      display: block;
+      margin: 0.8rem 0 0.3rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    input[type=number],
+    select {
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-sizing: border-box;
+      background: #fff;
+      color: #000;
+    }
+
+    /* Buttons */
+    .buttons {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      color: #000;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+    }
+
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+      color: #aaa;
+      box-shadow: none;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #e0e0e0;
+    }
+
+    /* Progress bar */
+    .progressbar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      counter-reset: step;
+    }
+
+    .progress-step {
+      width: 30px;
+      height: 30px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 600;
+      color: #fff;
+      position: relative;
+      transition: background-color 0.3s ease;
+      cursor: default;
+    }
+
+    .progress-step::before {
+      counter-increment: step;
+      content: counter(step);
+    }
+
+    .progress-step.active {
+      background-color: #fff;
+      color: #000;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    .progress-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      width: calc(100% + 40px);
+      height: 4px;
+      background-color: rgba(255,255,255,0.2);
+      top: 50%;
+      left: 100%;
+      transform: translateY(-50%);
+      z-index: -1;
+    }
+
+    .progress-step.active:not(:last-child)::after {
+      background-color: #fff;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    /* Result box */
+    #result {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="advisor-container">
+    <!-- Brand Logo -->
+    <img src="images/shoe logo.png" alt="Shoe Fit & Style Advisor Logo">
+
+    <h2>Shoe Fit & Style Advisor</h2>
+
+    <div class="progressbar">
+      <div class="progress-step active" data-step="1"></div>
+      <div class="progress-step" data-step="2"></div>
+      <div class="progress-step" data-step="3"></div>
+      <div class="progress-step" data-step="4"></div>
+    </div>
+
+    <form id="advisorForm">
+
+      <!-- Step 1: Foot Size & Width -->
+      <div class="step active" data-step="1">
+        <label for="footSize">Foot Size (US):</label>
+        <input type="number" id="footSize" name="footSize" min="5" max="15" step="0.5" required />
+
+        <label for="footWidth">Foot Width:</label>
+        <select id="footWidth" name="footWidth" required>
+          <option value="" disabled selected>Select width</option>
+          <option value="narrow">Narrow</option>
+          <option value="regular">Regular</option>
+          <option value="wide">Wide</option>
+        </select>
+      </div>
+
+      <!-- Step 2: Arch Type -->
+      <div class="step" data-step="2">
+        <label for="archType">Arch Type:</label>
+        <select id="archType" name="archType" required>
+          <option value="" disabled selected>Select arch type</option>
+          <option value="low">Low (Flat feet)</option>
+          <option value="normal">Normal</option>
+          <option value="high">High Arch</option>
+        </select>
+      </div>
+
+      <!-- Step 3: Style & Activity -->
+      <div class="step" data-step="3">
+        <label for="style">Preferred Style:</label>
+        <select id="style" name="style" required>
+          <option value="" disabled selected>Select style</option>
+          <option value="casual">Casual</option>
+          <option value="sporty">Sporty</option>
+          <option value="formal">Formal</option>
+        </select>
+
+        <label for="activity">Main Activity:</label>
+        <select id="activity" name="activity" required>
+          <option value="" disabled selected>Select activity</option>
+          <option value="walking">Walking</option>
+          <option value="running">Running</option>
+          <option value="work">Work</option>
+          <option value="outdoor">Outdoor/Hiking</option>
+        </select>
+      </div>
+
+      <!-- Step 4: Foot Issues -->
+      <div class="step" data-step="4">
+        <label for="footIssues">Do you have any foot issues?</label>
+        <select id="footIssues" name="footIssues" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="none">None</option>
+          <option value="bunions">Bunions</option>
+          <option value="plantarFasciitis">Plantar Fasciitis</option>
+          <option value="flatFeet">Flat Feet</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="prevBtn" disabled>Previous</button>
+        <button type="button" id="nextBtn">Next</button>
+      </div>
+
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('advisorForm');
+      const steps = [...form.querySelectorAll('.step')];
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const progressSteps = [...document.querySelectorAll('.progress-step')];
+      const resultDiv = document.getElementById('result');
+
+      let currentStep = 0;
+
+      function updateStep() {
+        steps.forEach((step, index) => {
+          step.classList.toggle('active', index === currentStep);
+        });
+        progressSteps.forEach((step, index) => {
+          step.classList.toggle('active', index <= currentStep);
+        });
+
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.textContent = currentStep === steps.length - 1 ? 'Get Recommendation' : 'Next';
+
+        resultDiv.style.display = 'none';
+      }
+
+      function validateStep() {
+        const inputs = steps[currentStep].querySelectorAll('input, select');
+        for (const input of inputs) {
+          if (!input.checkValidity()) {
+            input.reportValidity();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function getRecommendation(data) {
+        let rec = 'We recommend ';
+
+        switch (data.activity) {
+          case 'running': rec += 'lightweight running shoes '; break;
+          case 'walking': rec += 'comfortable walking shoes '; break;
+          case 'work': rec += 'durable formal shoes '; break;
+          case 'outdoor': rec += 'sturdy hiking boots '; break;
+          default: rec += 'shoes ';
+        }
+
+        if (data.footWidth === 'wide') rec += 'with a wide fit, ';
+        else if (data.footWidth === 'narrow') rec += 'with a narrow fit, ';
+        else rec += 'with a regular fit, ';
+
+        if (data.archType === 'low') rec += 'with extra arch support ';
+        else if (data.archType === 'high') rec += 'that accommodate high arches ';
+        else rec += 'with standard arch support ';
+
+        switch(data.footIssues) {
+          case 'bunions': rec += 'and a roomy toe box to reduce pressure on bunions.'; break;
+          case 'plantarFasciitis': rec += 'with cushioned insoles to help plantar fasciitis.'; break;
+          case 'flatFeet': rec += 'with motion control features for flat feet.'; break;
+          case 'other': rec += 'and consult a specialist for specific foot needs.'; break;
+          default: rec += 'for everyday comfort.';
+        }
+
+        rec += ` Your ideal size is US ${data.footSize}.`;
+        return rec;
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (!validateStep()) return;
+
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          updateStep();
+        } else {
+          const formData = new FormData(form);
+          const data = {};
+          formData.forEach((value, key) => data[key] = value);
+
+          const recommendation = getRecommendation(data);
+          resultDiv.textContent = recommendation;
+          resultDiv.style.display = 'block';
+
+          nextBtn.disabled = true;
+          prevBtn.disabled = false;
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+          currentStep--;
+          updateStep();
+          nextBtn.disabled = false;
+          resultDiv.style.display = 'none';
+        }
+      });
+
+      updateStep();
+    })();
+  </script>
+
+</body>
+</html>

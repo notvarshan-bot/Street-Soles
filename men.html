@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Work In Progress | Shoe Brand</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Existing Cart/Header Styles for Consistency */
+        .cart-btn {
+            font-weight: bold;
+            background: #2575fc;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+        .cart-btn:hover {
+            background: #1857b8;
+        }
+        #cart-count {
+            background: red;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            color: #333;
+            min-height: 100vh; /* Ensure full viewport height */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ⭐ WORK IN PROGRESS STYLES ⭐ */
+        .wip-container {
+            flex-grow: 1; /* Pushes footer to the bottom */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .wip-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            border-top: 5px solid #2575fc;
+        }
+
+        .wip-box h1 {
+            color: #2575fc;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .wip-box p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .wip-box .btn {
+            display: inline-block;
+            background: #2193b0;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .wip-box .btn:hover {
+            background: #187a91;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let count = cart.reduce((sum, item) => sum + item.quantity, 0); 
+            document.getElementById("cart-count").textContent = count;
+        });
+    </script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html"><img src="images/shoe logo.png" alt="Brand Logo" /></a>
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="men.html">Men</a></li> 
+                <li><a href="women.html">Women</a></li>
+                <li><a href="#">Contact</a></li>
+                <li>
+                    <a href="cart.html" class="cart-btn">
+                        🛒 Cart <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="wip-container">
+        <div class="wip-box">
+            <h1>🛠️ Work In Progress 🛠️</h1>
+            <p>We're busy stocking the shelves with the latest styles and best deals in this category! We promise it'll be worth the wait.</p>
+            <p>Please check back soon to see our full collection.</p>
+            <a href="index.html" class="btn">Return to Home Page</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ShoeBrand. All rights reserved.</p>
+    </footer>
+</body>
+</html>
